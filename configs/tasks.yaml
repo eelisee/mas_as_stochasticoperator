@@ -1,0 +1,78 @@
+# Task and configuration
+#
+# Each task defines a configuration pipeline:
+#   z0 = input (read-only, written by environment)
+#   z1..zN = agent output slots
+#
+# Scheduler is the fixed activation order {1} -> {2} -> {3},
+# with an optional feedback loop only for the code_generation task
+
+tasks:
+
+  summarisation:
+    description: "Generator -> Critic -> Refiner sequential pipeline"
+    pair_types:
+      - paraphrase
+      - minimal_edit
+      - semantic_shift
+      - expansion
+      - redundancy
+      - random
+    pipeline:
+      - role: generator
+        slot: z1
+        read_mask: [z0]
+      - role: critic
+        slot: z2
+        read_mask: [z0, z1]
+      - role: refiner
+        slot: z3
+        read_mask: [z0, z1, z2]
+    output_slot: z3
+    data_dir: "tasks/summarisation"
+
+  multi_hop_qa:
+    description: "Planner -> Retriever -> Synthesiser sequential pipeline"
+    pair_types:
+      - paraphrase
+      - entity_swap
+      - hop_shift
+      - ambiguity
+      - random
+    pipeline:
+      - role: planner
+        slot: z1
+        read_mask: [z0]
+      - role: retriever
+        slot: z2
+        read_mask: [z0, z1]
+      - role: synthesiser
+        slot: z3
+        read_mask: [z0, z1, z2]
+    output_slot: z3
+    data_dir: "tasks/multi_hop_qa"
+
+  code_generation:
+    description: "Coder -> Tester -> Repair_coder pipeline with optional repair loop"
+    pair_types:
+      - paraphrase_specs
+      - minimal_requirement_change
+      - semantic_shift
+      - random
+    pipeline:
+      - role: coder
+        slot: z1
+        read_mask: [z0]
+      - role: tester
+        slot: z2
+        read_mask: [z0, z1]
+      - role: repair_coder
+        slot: z3
+        read_mask: [z0, z1, z2]
+    output_slot: z3
+    data_dir: "tasks/code_generation"
+    repair_loop:
+      enabled: true
+      max_iterations: 3
+      # if tester reports failure, re-activate {coder, tester} via repair_coder slot
+      condition_slot: z2

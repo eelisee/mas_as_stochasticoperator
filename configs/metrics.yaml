@@ -1,0 +1,32 @@
+# Metric configuration
+
+embedding:
+  backend: "sentence-transformers"
+  model_name: "all-MiniLM-L6-v2"
+  normalize: true
+
+# Input metrics d_X. All are implemented; select via "active" list.
+input_metrics:
+  active:
+    - euclidean
+    - cosine
+    - tfidf_cosine
+    - levenshtein
+    - entity_jaccard
+    - dependency_tree
+  euclidean:
+    embedding_model: "all-MiniLM-L6-v2"
+  cosine:
+    embedding_model: "all-MiniLM-L6-v2"
+  tfidf_cosine:
+    max_features: 5000
+  levenshtein:
+    level: "token"
+  entity_jaccard:
+    backend: "regex"  # lightweight fallback
+  dependency_tree:
+    enabled: false  # optional stub, requires spaCy models
+
+# Output metric d_Y: same embedding model unless overridden
+output_metric:
+  embedding_model: "all-MiniLM-L6-v2"

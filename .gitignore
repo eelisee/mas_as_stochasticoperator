@@ -1,0 +1,11 @@
+# Local data (symlinks to ~/mas_stochoperator_data)
+cache
+logs
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store

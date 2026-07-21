@@ -1,0 +1,32 @@
+# Ollama runtime configuration
+ollama:
+  base_url: "http://localhost:11434"
+  endpoint: "/api/generate"
+  timeout: 120
+  max_retries: 10
+  backoff_base: 2.0  # seconds,s exponential backoff: backoff_base ** attempt
+
+# Model identifiers MUST match Ollama tags exactly.
+default_model: "llama3.1:8b"
+
+available_models: #examples:
+  - "llama3.1:8b"
+  - "qwen3.5:9b"
+  - "llama3.1:latest"
+  - "llama3.1:70b"
+  - "deepseek-r1:14b"
+  - "deepseek-r1:32b"
+  - "gpt-oss:120b-cloud"
+  #add own models here
+
+# Per-role model assignment (override default_model per agent role)
+role_models:
+  generator: "llama3.1:8b"
+  critic: "llama3.1:8b"
+  refiner: "llama3.1:8b"
+  planner: "llama3.1:8b"
+  retriever: "llama3.1:8b"
+  synthesiser: "llama3.1:8b"
+  coder: "llama3.1:8b"
+  tester: "llama3.1:8b"
+  repair_coder: "llama3.1:8b"

@@ -1,0 +1,34 @@
+# Monte Carlo sampling
+
+sampling:
+  S_init: 8        # initial number of samples per input
+  S_max: 32        # hard cap on samples per input
+  S_step: 4        # increment when convergence not reached
+  epsilon: 0.02    # convergence threshold |W_S - W_{S-1}| < epsilon
+
+# Wasserstein estimator selection
+wasserstein:
+  method: "exact"   # one of: exact, sinkhorn, kr_dual
+  sinkhorn:
+    epsilon: 0.1
+    max_iter: 1000
+  kr_dual:
+    hidden_dim: 64
+    epochs: 100
+    lr: 0.001
+    spectral_norm: true
+
+# Temperature sweep (F1.2)
+temperatures:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  - 1.0
+  - 1.3
+  - 1.5
+
+# Reproducibility
+seeds:
+  base_seed: 12345
+  n_seeds_per_pair: 1

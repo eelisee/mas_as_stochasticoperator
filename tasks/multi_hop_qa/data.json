@@ -1,0 +1,26 @@
+[
+  {
+    "id": "qa_01",
+    "text": "What is the population of the capital city of the country that won the 2018 World Cup?"
+  },
+  {
+    "id": "qa_02",
+    "text": "The scientist who discovered penicillin worked at which university before that discovery?"
+  },
+  {
+    "id": "qa_03",
+    "text": "Which mountain range contains the highest peak located in the country bordering Nepal to the north?"
+  },
+  {
+    "id": "qa_04",
+    "text": "What is the currency used in the country where the river that flows through Cairo originates?"
+  },
+  {
+    "id": "qa_05",
+    "text": "What is the capital of the country that contains the Eiffel Tower?"
+  },
+  {
+    "id": "qa_06",
+    "text": "Who directed the 1997 film about the sinking of the RMS Titanic?"
+  }
+]

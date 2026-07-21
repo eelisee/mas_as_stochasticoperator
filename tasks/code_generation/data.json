@@ -1,0 +1,26 @@
+[
+  {
+    "id": "code_01",
+    "text": "Write a Python function `is_palindrome(s: str) -> bool` that returns True if the input string reads the same forwards and backwards, ignoring case and spaces."
+  },
+  {
+    "id": "code_02",
+    "text": "Write a Python function `merge_sorted(a: list, b: list) -> list` that merges two sorted lists of integers into a single sorted list, in ascending order."
+  },
+  {
+    "id": "code_03",
+    "text": "Write a Python function `count_vowels(s: str) -> int` that returns the number of vowels (a, e, i, o, u) in the input string, case-insensitive."
+  },
+  {
+    "id": "code_04",
+    "text": "Write a Python function `flatten(nested: list) -> list` that flattens an arbitrarily nested list of integers into a single flat list, preserving order."
+  },
+  {
+    "id": "code_05",
+    "text": "Write a Python function `most_frequent(items: list) -> object` that returns the most frequently occurring element in a list. If there is a tie, return the one that appears first."
+  },
+  {
+    "id": "code_06",
+    "text": "Write a Python function `is_prime(n: int) -> bool` that returns True if the integer n is a prime number, and False otherwise."
+  }
+]
