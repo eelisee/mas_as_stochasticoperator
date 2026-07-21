@@ -81,11 +81,11 @@ mkdir -p logs/<model-tag> && mv logs/*.csv logs/*.png logs/*.jsonl logs/<model-t
 |---|---|
 | F0.1 | Adversarial search: $\hat{r}_k$ growth and boundedness |
 | F0.2 | Repair-loop hitting time $\tau_H$ and termination rate |
-| F0.3 | $\hat{L}_k$ stability across input metrics $d_{\mathcal{X}}$ |
-| F1.1 | Per-role $\hat{L}_k$ (max, median, p95) across tasks and pair types |
-| F1.2 | $\hat{L}_k(\tau)$ temperature sweep |
-| F1.3 | Product bound $\prod_k \hat{L}_k$ vs. full-pipeline $\hat{L}_P$ |
-| F1.4 | $\hat{L}_k$ vs. read-mask size $|R_k|$ |
+| F0.3 | $\hat{L}\_k$ stability across input metrics $d\_{\mathcal{X}}$ |
+| F1.1 | Per-role $\hat{L}\_k$ (max, median, p95) across tasks and pair types |
+| F1.2 | $\hat{L}\_k(\tau)$ temperature sweep |
+| F1.3 | Product bound $\prod\_k \hat{L}\_k$ vs. full-pipeline $\hat{L}\_P$ |
+| F1.4 | $\hat{L}\_k$ vs. read-mask size $\|R\_k\|$ |
 
 Run `python run.py --experiment <CODE> --help` for per-experiment flags.
 
@@ -108,11 +108,15 @@ Run `python run.py --experiment <CODE> --help` for per-experiment flags.
 If you use this code or build on this work, please cite:
 
 ```bibtex
-@misc{mas_stochoperator,
-  author  = {Elise Wolf},
-  title   = {{MAS as Stochastic Operator}: Empirical Lipschitz Estimation of Multi-Agent LLM Pipelines},
-  year    = {2025},
-  url     = {https://github.com/eelisee/mas_as_stochasticoperator},
-  note    = {Code and data available at the linked repository. Report: \texttt{report.pdf}}
+@misc{wolf2025lipschitz,
+  author       = {Elise Wolf},
+  title        = {{Lipschitz Contractivity in Multi-Agent LLM Pipelines}:
+                  A Stochastic-Operator Model and Its Empirical Test},
+  year         = {2025},
+  institution  = {University of Mannheim},
+  note         = {Individual Project, M.Sc. Data Science (MMDS, 8 ECTS).
+                  Supervisor: Prof.\ Dr.\ Leif D{\"o}ring.
+                  Code, data, and report available at
+                  \url{https://github.com/eelisee/mas_as_stochasticoperator}},
 }
 ```
